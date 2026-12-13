@@ -24,6 +24,7 @@
 | <img src="system/styles/live-code/cover.png" width="140"> | **Live Code** | весь текст печатается кодом в тёмном редакторе, камера плывёт за курсором с размытием, пункты встают карточками на оранжевом закате и подключаются к шару «claude» 1/5 → 5/5 | «5 скиллов / фишек / шагов», ролики про ИИ и код |
 | <img src="system/styles/ember-glass/cover.png" width="140"> | **Ember Glass** | тёплый почти чёрный экран, нити и клетки сзади, звёздочка Claude тянет нити к карточкам, ключевое слово горит угольком, луч по стеклу, 3D-карусель и стена клеток в финале | «что внутри + главное», анонсы системы или продукта |
 | <img src="system/styles/ios-glass/cover.png" width="140"> | **iOS Glass** | одна камера без склеек: жидкое стекло с настоящим преломлением, неоновый предмет превращается из кнопки в меню, поле, барабан и галочку, Заметки в телефоне, уведомления, взрыв цвета, логотип рисуется светом | приложения и сервисы, инструкции по шагам, анонсы |
+| <img src="system/styles/ios-morph/cover.png" width="140"> | **iOS Morph** | тёмные серые обои iOS 26 и одна прозрачная стеклянная плашка-оборотень: капсула-плеер → обложка → значок Календаря → месяц → вопрос → список → плашка с ником; голубая дорожка света по краю, текст по щелчкам | короткие анонсы под музыку, «что я использовал», визитка |
 | <img src="system/styles/pixel-pal/cover.png" width="140"> | **Pixel Pal** | белый фон в точку, живой пиксельный мини-Клод сам делает работу в кадре: прыгает, печатает, кидает иконки в мини-кадр «ролик.mp4», жмёт «Подписаться»; шапка-подпись сверху с оранжевым словом и рукописным подчёркиванием | «как это работает» по шагам, анонс инструмента, который работает за тебя |
 | <img src="system/styles/pixel-pal-night/cover.png" width="140"> | **Pixel Pal Night** | ночной 3D-брат Pixel Pal: воксельные мини-Клоды на светящемся неоновом кольце, у каждой роли свой цвет; шапка главы, субтитры со словом в рамке, бумажные карточки, шкала глав с флажками | «кто что делает», роли и процесс по главам |
 | <img src="system/styles/halo/cover.png" width="140"> | **Halo** | монтаж под бит ~90 BPM: строб первых слов, тепловая фигура с золотым нимбом, 3D-кольцо из фото, перебор кадров, полёт обложек, буквы названия на каждый удар, финал с овалом ручкой | анонсы и «смотри, что я сделал», где решают музыка, ритм и фото |
@@ -63,7 +64,7 @@
 
 | Часть | Что внутри |
 |---|---|
-| **Стили** | Dark Glass, Soft Paper, Red Grid, Weave, Live Code, Ember Glass, iOS Glass, Pixel Pal, Pixel Pal Night, Halo и Score: у каждого свои подписи, сетка кадра, карточки и переходы |
+| **Стили** | Dark Glass, Soft Paper, Red Grid, Weave, Live Code, Ember Glass, iOS Glass, iOS Morph, Pixel Pal, Pixel Pal Night, Halo и Score: у каждого свои подписи, сетка кадра, карточки и переходы |
 | **Библиотека графики** | около 30 плашек (стекло, карточки, таблетки, шаги, плитки), 22 приёма движения (вылет, проявление, печать, караоке, хлёст, камера, счётчик), цвета, шрифты, сетка кадра с безопасными зонами Instagram |
 | **Материалы** | шрифты, 3D-эмодзи, эмодзи Apple (скачиваются у вас одной командой), хром-иконки, логотипы, звуки (синтезированы, без чужих записей) |
 | **Скиллы** | `mo-setup` (настройка и установка), `mo-video` (ролик от темы до рендера), `mo-dark-glass` (сцены в стиле Dark Glass) |
@@ -92,7 +93,7 @@
 skills/        mo-setup · mo-video · mo-dark-glass
 hooks/         автопроверка после каждой правки
 system/
-  styles/      dark-glass/ · soft-paper/ · red-grid/ · weave/ · live-code/ · ember-glass/ · ios-glass/ · pixel-pal/ · pixel-pal-night/ · halo/ · score/ (STYLE.md, шаблон, обложка, превью) · СТИЛИ.md
+  styles/      dark-glass/ · soft-paper/ · red-grid/ · weave/ · live-code/ · ember-glass/ · ios-glass/ · ios-morph/ · pixel-pal/ · pixel-pal-night/ · halo/ · score/ (STYLE.md, шаблон, обложка, превью) · СТИЛИ.md
   visual/      tokens.css · components.css · moves.js · paper.css/js · ВИЗУАЛ.md
   template/    шрифты, звуки, 3D-эмодзи, хром-иконки, логотипы
   tools/       new-reel.mjs · check-reel.mjs · apple-emoji.mjs · transcribe.py · voice-receiver.py · генераторы звуков
@@ -131,6 +132,7 @@ node <плагин>/system/tools/apple-emoji.mjs --find heart
 - **Live Code**: the whole script is typed as code in a dark editor; the camera follows the cursor with depth of field and motion blur; each point rises as a card on an orange sunset and plugs into a glowing "claude" orb (1/5 → 5/5).
 - **Ember Glass**: warm near-black with drifting threads and cells; the Claude spark pulls threads to cards on their words, key words glow like embers, a light beam runs along the glass; points gather into a glass plate that becomes a 3D carousel, ending on a wall of cells and a pill.
 - **iOS Glass**: one continuous camera, no hard cuts: real liquid glass with edge refraction, a neon object that morphs from button to menu, field, picker and checkmark, Notes inside a phone, notifications, a colour burst, and a logo drawn with light. Built on the shared `visual/ios.css` + `ios.js` library.
+- **iOS Morph**: dark grey iOS 26 wallpaper and a single clear glass plate that keeps changing shape: player capsule, album cover, Calendar icon, month view, question capsule, list card and an avatar plate with a handle. A blue light streak runs around the edge on every new shape, text lands on clicks. Built for short music-driven announcements.
 - **Pixel Pal**: white dotted paper and a living pixel mini-Claude who does the work on screen: jumps, types, throws icons into a tiny "video.mp4" frame and hits Subscribe; header captions at the top with an orange key word and a hand-drawn underline. Made for step-by-step "how it works" videos.
 - **Pixel Pal Night**: the dark 3D sibling of Pixel Pal. Voxel mini-Claudes stand on a glowing neon ring and do the work themselves; every role has its own colour, a chapter header on top, word-boxed captions, paper cards and a chapter timeline with flags at the bottom. For "who does what" explainers and step-by-step processes.
 - **Halo**: cut to a ~90 BPM beat: a strobe of the first words, a thermal figure with a golden halo, a 3D ring of photos, rapid frame flips, flying covers, title letters on every beat and a hand-drawn oval in the finale. For launches and "look what I made" videos driven by music, rhythm and photos.
