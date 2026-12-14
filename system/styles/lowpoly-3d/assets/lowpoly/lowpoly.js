@@ -121,8 +121,50 @@ function rig(root, body) {
   };
 }
 
+// Лохматая причёска героя мультика «Измена»: шапка из граней + рубленые куски сверху,
+// волнистые пряди на затылке, чёлка с пробором и пряди, торчащие над ушами.
+// Пример того, как из одной фигуры (клин из 4 граней) собирается сложная причёска.
+function messyHair(head, headGeo, R, hairM, hair2M, seed = 17) {
+  const HS = new THREE.Vector3(0.9 * R, 1.06 * R, 0.93 * R);
+  // прядь: плоский клин, лежит вдоль головы и загибается наружу на кончике
+  const chunk = (dir, len, wid, m, sweep, out = 0.15, lift = 1.0) => {
+    const d = new THREE.Vector3(...dir).normalize();
+    const geo = new THREE.ConeGeometry(wid, len, 4, 1); geo.translate(0, len / 2, 0);
+    const c = mesh(geo, m);
+    c.position.copy(d.clone().multiply(HS).multiplyScalar(lift));
+    const sw = new THREE.Vector3(...sweep); sw.addScaledVector(d, -sw.dot(d)).normalize();
+    c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), sw.addScaledVector(d, out).normalize());
+    const n = d.clone().applyQuaternion(c.quaternion.clone().invert());
+    c.scale.set(1 - 0.55 * Math.abs(n.x), 1, 1 - 0.55 * Math.abs(n.z));
+    head.add(c); return c; };
+  let s = seed; const r = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  const pick = () => r() < 0.5 ? hairM : hair2M;
+  // объём сверху
+  for (const [x, y, z, k] of [[-0.35, 0.85, 0.15, 1], [0.3, 0.88, 0.05, 1.05], [0, 0.95, -0.35, 1.1], [-0.55, 0.6, -0.45, 0.9], [0.55, 0.6, -0.4, 0.9], [0.05, 0.75, 0.42, 0.85]]) {
+    const b = mesh(new THREE.DodecahedronGeometry(0.055 * k, 0), pick());
+    b.position.copy(new THREE.Vector3(x, y, z).normalize().multiply(HS).multiplyScalar(1.02)); b.scale.set(1.15, 0.62, 1.05);
+    b.lookAt(b.position.clone().multiplyScalar(3)); b.rotateZ(r() * 3); head.add(b); }
+  // затылок: пряди вниз, кончики наружу
+  for (let i = 0; i < 18; i++) { const ang = Math.PI * (0.32 + 1.36 * i / 17) + (r() - 0.5) * 0.12;
+    const x = Math.sin(ang + Math.PI / 2), z = Math.cos(ang + Math.PI / 2);
+    if (z > -0.2) continue;
+    chunk([x, 0.25 + r() * 0.25, z], 0.08 + r() * 0.025, 0.034 + r() * 0.01, pick(), [x * 0.2, -1, z * 0.2], 0.16, 1.03); }
+  // чёлка: от лба вверх и в стороны, пробор слева
+  for (const [x, sx, l, w] of [[-0.5, -1, 0.075, 0.042], [-0.28, -0.7, 0.085, 0.046], [-0.05, 0.6, 0.09, 0.048], [0.2, 0.9, 0.09, 0.046], [0.45, 1, 0.08, 0.042], [0.65, 1, 0.07, 0.036]])
+    chunk([x, 0.7, 0.62], l, w, x < -0.1 ? hair2M : hairM, [sx * 0.8, 1, -0.3], 0.06, 1.02);
+  // бока: пряди торчат в стороны над ушами и за ними
+  for (const sx of [-1, 1]) for (const [y, z, l, w, dy, dz] of [
+      [0.42, 0.02, 0.07, 0.042, 0.2, 0.1], [0.36, -0.28, 0.075, 0.044, 0.0, -0.4], [0.28, -0.55, 0.07, 0.042, -0.3, -0.7],
+      [0.2, 0.12, 0.065, 0.04, -0.6, 0.15], [0.12, -0.15, 0.075, 0.044, -0.7, -0.3], [0.05, -0.42, 0.075, 0.042, -0.8, -0.5],
+      [-0.08, -0.3, 0.065, 0.038, -1, -0.3], [-0.12, -0.58, 0.065, 0.036, -1, -0.5]])
+    chunk([sx * 0.9, y, z], l + r() * 0.01, w, pick(), [sx * 0.35, dy, dz], 0.42 + r() * 0.15, 0.99).rotateY(r() * 1.2);
+}
+
+// Готовый герой мультика «Измена» (автор плагина в low-poly): makeHuman({ ...YA, seated: true }).
+export const YA = { skin: 0xe3a985, shirt: 0x1f1f23, hair: 0x6e4128, hair2: 0x5a321d, hairStyle: 'messy', beard: 'jaw', beardColor: 0x4a2d1c, seed: 17 };
+
 // ───────── Человек ─────────
-// o: { skin, shirt, pants, hair, hairStyle: 'short'|'sides'|'long'|'bun'|'bald', beard: 'none'|'u'|'full'|'stubble',
+// o: { skin, shirt, pants, hair, hair2, hairStyle: 'short'|'sides'|'long'|'bun'|'bald'|'messy', beard: 'none'|'u'|'jaw'|'full'|'stubble',
 //      beardColor, eyes: 0x24160f, height: 1, seated: false, glasses: false, seed }
 export function makeHuman(o = {}) {
   o = { skin: 0xe3a985, shirt: 0x2b4c7e, pants: 0x2a2a30, hair: 0x4a2d1c, hairStyle: 'short', beard: 'none', eyes: 0x24160f,
@@ -172,22 +214,28 @@ export function makeHuman(o = {}) {
     long:  (x, y, z) => Math.max(Math.min(y - 0.25, 0.6 - z), Math.min(-z + 0.05, y + 0.95), Math.min(Math.abs(x) - 0.7, 0.3 - z, y + 0.6)),
     bun:   (x, y, z) => Math.min(y - 0.22 + 0.25 * Math.max(0, -z), 0.62 - z),
     bald:  () => -1,
+    messy: (x, y, z) => ((y > 0.62 || (y > 0.42 && z < 0.55)) || (y > -0.15 && z < 0.15) || (z < -0.4 && y > -0.75)) ? 1 : -1,
   };
   const hairF = HAIR[o.hairStyle] || HAIR.short;
-  if (o.hairStyle !== 'bald') head.add(clipShell(headGeo, R, hairF, 1.06, hairM));
+  if (o.hairStyle !== 'bald') head.add(clipShell(headGeo, R, hairF, o.hairStyle === 'messy' ? 1.075 : 1.06, hairM));
   if (o.hairStyle === 'bun') { const b = gem(0.05, hairM, 1); b.position.set(0, 0.12, -0.08); head.add(b); }
+  if (o.hairStyle === 'messy') messyHair(head, headGeo, R, hairM, mat(o.hair2 ?? new THREE.Color(o.hair).multiplyScalar(0.8), { roughness: 0.9 }), o.seed);
   // борода: тоже маска по граням
   const BEARD = {
     u: (x, y, z) => Math.min(lerp(-0.66, -0.2, clamp01((Math.abs(x) - 0.14) / 0.68)) - y, (z + 0.12) * 1.2),
     full: (x, y, z) => Math.min(-0.22 - y + (Math.abs(x) < 0.3 ? 0.1 * (1 - Math.abs(x) / 0.3) : 0), (z + 0.1) * 1.2),
     stubble: (x, y, z) => Math.min(-0.5 - y, (z + 0.05) * 1.2),
+    // тонкая полоса по челюсти без усов, как у героя «Измены»
+    jaw: (x, y, z) => { const ax = Math.abs(x), top = ax < 0.14 ? -0.66 : ax < 0.3 ? lerp(-0.66, -0.58, (ax - 0.14) / 0.16) : lerp(-0.58, -0.2, Math.min(1, (ax - 0.3) / 0.52));
+      return Math.min(top - y, (z + 0.12) * 1.2); },
   };
-  if (BEARD[o.beard]) head.add(clipShell(headGeo, R, BEARD[o.beard], o.beard === 'stubble' ? 1.012 : 1.03, beardM));
+  if (BEARD[o.beard]) head.add(clipShell(headGeo, R, BEARD[o.beard], o.beard === 'stubble' ? 1.012 : o.beard === 'jaw' ? 1.026 : 1.03, beardM));
   // лицо: глаза с бликом, брови, нос-пирамидка, рот (тёмная щель + губа), уши
   const EY = 0.002, eyeM = new THREE.MeshStandardMaterial({ color: o.eyes, roughness: 0.22, flatShading: true }), white = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const eyes = [-1, 1].map(s => { const g = new THREE.Group(); g.position.set(s * 0.045, EY, surfZ(headM, s * 0.045, EY) - 0.002); head.add(g);
     const e = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), eyeM); e.scale.set(0.0175, 0.021, 0.008); g.add(e);
     const h = new THREE.Mesh(new THREE.CircleGeometry(0.0052, 8), white); h.position.set(-0.0055, 0.0068, 0.0082); g.add(h);
+    const h2 = new THREE.Mesh(new THREE.CircleGeometry(0.0022, 6), white); h2.position.set(0.006, -0.006, 0.0078); g.add(h2);
     return g; });
   const brows = [-1, 1].map(s => { const b = cbox(0.04, 0.012, 0.014, 0.003, beardM);
     b.position.set(s * 0.044, EY + 0.032, surfZ(headM, s * 0.044, EY + 0.032) + 0.003); head.add(b); b.userData.y0 = b.position.y; return b; });

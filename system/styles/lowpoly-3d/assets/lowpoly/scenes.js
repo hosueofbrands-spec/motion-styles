@@ -1,7 +1,7 @@
 // Стартовая сцена Low-Poly 3D: ночь, стол, ноутбук и три персонажа — человек, маскот-коробка и робот.
 // build.py кладёт этот файл в папку ролика как scenes.js. Меняй всё: персонажей, место, кадры, события.
 // Функция получает набор (lowpoly.js), сцену и камеру и возвращает update(t) — кадр в момент t.
-export default function setup({ THREE, scene, cam, ui, LINES, END, makeHuman, makeMascot, makeRobot, makeRoom, makeDesk, makeLaptop,
+export default function setup({ THREE, scene, cam, ui, LINES, END, YA, makeHuman, makeMascot, makeRobot, makeRoom, makeDesk, makeLaptop,
   lightRig, blobShadow, camera, shotOn, talkOf, blinkAt, hopAt, win, smooth, clamp01, lerp }) {
 
   // ── 1. Мир ──
@@ -11,7 +11,8 @@ export default function setup({ THREE, scene, cam, ui, LINES, END, makeHuman, ma
   const laptop = makeLaptop(scene, { pos: [0.02, 0.75, -0.2], rotY: Math.PI, w: 0.27 });
 
   // ── 2. Персонажи (каждый: одна черта силуэта + свой цвет) ──
-  const hero = makeHuman({ skin: 0xe0a47f, shirt: 0x2f5d8a, hair: 0x3b2618, hairStyle: 'short', beard: 'stubble', seated: true, height: 1.3 });
+  // YA — готовый герой мультика «Измена». Свой: makeHuman({ shirt: 0x2f5d8a, hair: 0x3b2618, hairStyle: 'short', beard: 'stubble', ... })
+  const hero = makeHuman({ ...YA, seated: true, height: 1.3 });
   hero.root.position.set(0, 0, -0.62); scene.add(hero.root);
   const box = makeMascot({ color: 0xd97757, size: [0.17, 0.125, 0.14], antenna: true });
   box.root.position.set(-0.27, 0.75, 0.16); box.root.rotation.y = 0.35; scene.add(box.root); blobShadow(box.root, 0.11);

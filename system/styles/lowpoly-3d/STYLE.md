@@ -48,7 +48,8 @@
 
 | Конструктор | Кто | Настройки |
 |---|---|---|
-| `makeHuman(o)` | человек | `skin`, `shirt`, `pants`, `hair`, `hairStyle`: `short` / `sides` / `long` / `bun` / `bald`, `beard`: `none` / `u` / `full` / `stubble`, `glasses`, `seated`, `height` |
+| `makeHuman(o)` | человек | `skin`, `shirt`, `pants`, `hair`, `hairStyle`: `short` / `sides` / `long` / `bun` / `bald` / `messy`, `beard`: `none` / `u` / `jaw` / `full` / `stubble`, `glasses`, `seated`, `height` |
+| `makeHuman({ ...YA })` | готовый герой «Измены»: лохматые волосы, тонкая борода по челюсти, тёмная кофта | любую настройку можно поверх: `{ ...YA, shirt: 0x2f5d8a, seated: true }` |
 | `makeMascot(o)` | маскот-коробка | `color`, `size: [w,h,d]`, `legs`: 4 / 2 / 0, `arms`, `antenna`, `eyes`: `rect` / `round`, `mouth` |
 | `makeRobot(o)` | робот с лицом на экране | `body`, `accent`, `face` (цвет свечения), `label` (надпись на груди), `size` |
 
