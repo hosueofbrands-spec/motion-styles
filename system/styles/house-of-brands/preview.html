@@ -83,12 +83,12 @@ const PICK = ['Цитрус', 'Ваниль', 'Мускус', 'Амбра', 'У�
     /* общие файлы системы — из репозитория; свои файлы стиля остаются локальными */
     html = html.replace(/assets\/gsap\.min\.js/g, REPO + 'template/assets/gsap.min.js')
       .replace(/assets\/system\//g, REPO + 'visual/')
-      .replace(/assets\/fonts\//g, REPO.replace('cdn.jsdelivr.net/gh/makanaliev/motion-styles@', 'raw.githubusercontent.com/makanaliev/motion-styles/') + 'template/assets/fonts/')
+      .replace(/assets\/fonts\/(?!Barlow)/g, REPO.replace('cdn.jsdelivr.net/gh/makanaliev/motion-styles@', 'raw.githubusercontent.com/makanaliev/motion-styles/') + 'template/assets/fonts/')
       .replace(/assets\/logos\/(?!hob-)/g, REPO + 'template/assets/logos/');
 
     const f = document.getElementById('f'); f.srcdoc = html;
     await new Promise(r => f.onload = r);
-    await Promise.all(['800 50px Montserrat', '500 30px Onest', '700 30px Onest', '500 30px JBMono'].map(s => f.contentDocument.fonts.load(s)));
+    await Promise.all(['800 50px Barlow', '800 50px Montserrat','500 30px Onest', '700 30px Onest', '500 30px JBMono'].map(s => f.contentDocument.fonts.load(s)));
     await f.contentDocument.fonts.ready;
     const tl = f.contentWindow.__timelines.main, seek = document.getElementById('seek'), tm = document.getElementById('tm');
     const show = () => { seek.value = Math.round(tl.time() / END * 1000); tm.textContent = tl.time().toFixed(1) + ' / ' + END + ' c'; };

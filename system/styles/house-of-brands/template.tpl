@@ -5,7 +5,8 @@
 <link rel="stylesheet" href="assets/system/ios.css">
 <style>
 /* House of Brands · стиль на основе iOS Glass. Бренд: янтарь #F59A2A, тёплый чёрный #1F1D0D, серая крыша #737373, сливочная бумага.
-   Заголовки — Montserrat 800 (ближайший к фирменному Barlow ExtraBold из шрифтов системы), текст — Onest. */
+   Заголовки — фирменный Barlow ExtraBold (assets/fonts/Barlow-ExtraBold.ttf, OFL; запасной — Montserrat 800), текст — Onest. */
+@font-face{font-family:'Barlow';src:url('assets/fonts/Barlow-ExtraBold.ttf') format('truetype');font-weight:800}
 @font-face{font-family:'Onest';src:url('assets/fonts/Onest.ttf') format('truetype');font-weight:100 900}
 @font-face{font-family:'Montserrat';src:url('assets/fonts/Montserrat.ttf') format('truetype');font-weight:100 900}
 @font-face{font-family:'JBMono';src:url('assets/fonts/JetBrainsMono.ttf') format('truetype');font-weight:100 800}
@@ -14,7 +15,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
 #main{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Onest,sans-serif;color:#fff}
-.hd-font{font-family:Montserrat,Onest,sans-serif}
+.hd-font{font-family:Barlow,Montserrat,Onest,sans-serif}
 .ios-layer > .ios-wp{inset:-14%}
 .cen{position:absolute;left:0;right:0;text-align:center}
 .blk{position:absolute;inset:-14%;background:radial-gradient(ellipse 70% 50% at 50% 48%,#2a2010 0%,#0f0c06 60%,#000 100%)}
@@ -43,18 +44,18 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
 /* «дом»-папка с логотипом и ярлык */
 #fo{left:330px;top:700px}
 #fo .num img{width:170px;height:170px;margin-top:0;filter:drop-shadow(0 0 20px rgba(255,220,160,.9))}
-.ftag{position:absolute;left:50%;top:1150px;padding:22px 44px 26px;border-radius:18px;background:linear-gradient(180deg,#2f2a1a,#1a170d);border:2px solid var(--hb);font:800 50px/1 Montserrat,Onest;white-space:nowrap;box-shadow:0 0 40px rgba(245,154,42,.45)}
+.ftag{position:absolute;left:50%;top:1150px;padding:22px 44px 26px;border-radius:18px;background:linear-gradient(180deg,#2f2a1a,#1a170d);border:2px solid var(--hb);font:800 50px/1 Barlow,Montserrat,Onest;white-space:nowrap;box-shadow:0 0 40px rgba(245,154,42,.45)}
 .ftag:before,.ftag:after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--hb);box-shadow:0 0 14px var(--hb)}
 .ftag:before{left:-11px;top:-11px}.ftag:after{right:-11px;bottom:-11px}
 /* стеклянная карта бренда */
 #gc{left:140px;top:700px;width:800px;height:460px;background:linear-gradient(135deg,rgba(45,28,6,.42),rgba(45,28,6,.16))}
 #gc .nm,#gc .sb{text-shadow:0 2px 18px rgba(70,30,0,.5)}
 #gc .lg{position:absolute;left:44px;top:40px;width:84px;height:84px}
-#gc .nm{position:absolute;left:44px;right:30px;top:150px;font:800 100px/.98 Montserrat,Onest;letter-spacing:-3px}
+#gc .nm{position:absolute;left:44px;right:30px;top:134px;font:800 116px/.95 Barlow,Montserrat,Onest;letter-spacing:-1.5px}
 #gc .sb{position:absolute;left:46px;bottom:40px;font:500 30px/1 JBMono;opacity:.85}
 /* жидкое стекло и телефон */
 #Lw{opacity:0}
-#bigT{top:880px;font:800 150px/1 Montserrat,Onest;letter-spacing:-5px;text-shadow:0 6px 40px rgba(90,45,0,.4)}
+#bigT{top:880px;font:800 150px/1 Barlow,Montserrat,Onest;letter-spacing:-5px;text-shadow:0 6px 40px rgba(90,45,0,.4)}
 #lens{left:100px;top:815px;width:880px;height:290px;border-radius:145px}
 #phG{position:absolute;left:263px;top:473px;width:554px;height:974px;transform:scale(2);transform-origin:50% 50%}
 #phG .body{position:absolute;inset:0;border-radius:78px;background:#1a1710;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4),0 30px 80px rgba(60,30,0,.35)}
@@ -62,7 +63,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
 #phG .isl{position:absolute;left:50%;top:16px;width:128px;height:38px;margin-left:-64px;border-radius:20px;background:#000;z-index:5}
 .nh{position:absolute;left:30px;right:30px;top:86px;display:flex;align-items:center;gap:10px;font:500 22px/1 Onest;color:var(--hb2)}
 .nh .sp{flex:1}
-.nt{position:absolute;left:34px;top:150px;font:800 52px/1 Montserrat,Onest;letter-spacing:-1.5px}
+.nt{position:absolute;left:34px;top:150px;font:800 52px/1 Barlow,Montserrat,Onest;letter-spacing:-1.5px}
 .nt .ios-caret{background:var(--hb2)}
 .nr{position:absolute;left:34px;right:30px;display:flex;align-items:center;gap:14px;font:600 28px/1 Onest}
 .nr .rd{width:28px;height:28px;border-radius:50%;border:3px solid #d8d2c4;position:relative;flex:none}
@@ -101,7 +102,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
 #logo{position:absolute;left:340px;top:560px;width:400px;height:400px;overflow:visible}
 #logo .st{fill:none;stroke:var(--hb-lt);stroke-width:.22;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 .5px #ffd08a) drop-shadow(0 0 1.2px #f59a2a)}
 #logo .fi{fill:var(--hb);opacity:0}
-#wm{top:1010px;font:800 92px/1 Montserrat,Onest;letter-spacing:-2.5px}
+#wm{top:1004px;font:800 104px/1 Barlow,Montserrat,Onest;letter-spacing:-1px}
 #wm .ios-caret{background:var(--hb)}
 #wmS{top:1130px;font:500 40px/1.2 Onest;color:#cfc6b0;opacity:0}
 </style></head><body>
