@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>House of Brands · превью стиля</title>
+<style>
+  body{margin:0;background:#0f0c06;color:#eee;font:15px/1.4 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px}
+  #box{position:relative;width:calc(1080px * var(--k));height:calc(1920px * var(--k));overflow:hidden;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+  #f{position:absolute;left:0;top:0;width:1080px;height:1920px;border:0;transform:scale(var(--k));transform-origin:0 0}
+  .bar{display:flex;gap:10px;align-items:center;width:calc(1080px * var(--k))}
+  button{background:#F59A2A;color:#1F1D0D;border:0;border-radius:8px;padding:6px 14px;font-weight:700;cursor:pointer}
+  input[type=range]{flex:1;accent-color:#F59A2A}
+  #err{color:#ff8a7a;white-space:pre-wrap;max-width:900px}
+</style></head><body>
+<div class="bar"><button id="play">▶︎</button><input id="seek" type="range" min="0" max="1000" value="0"><span id="tm">0.0 c</span></div>
+<div id="box"><iframe id="f"></iframe></div>
+<div id="err"></div>
+<script>
+/* Превью без Python и ffmpeg: повторяет build.py --demo в браузере (без звука).
+   Общие файлы системы (gsap, ios.js, ios.css, шрифты, логотипы) берутся из репозитория makanaliev/motion-styles через jsDelivr,
+   свои файлы стиля (иконки, крыша-логотип) — из этой папки. Настройки ниже — копия блока НАСТРОЙКИ из build.py. */
+const k = Math.min((innerHeight - 70) / 1920, (innerWidth - 30) / 1080); document.documentElement.style.setProperty('--k', k);
+const REPO = 'https://cdn.jsdelivr.net/gh/makanaliev/motion-styles@c8841c8a1b9293bedb53570560b11ed0c45f1697/system/';
+
+const DEMO = 'Мы собрали лучшие ароматы мира в одном доме. И это House of Brands. ' +
+  'Парфюм мировых брендов, ароматы для дома и для авто, заказ падает прямо в телефон. ' +
+  'Курсор выбирает аромат и нажимает, а текст печатается прямо в кадре. ' +
+  'Ты выбираешь аромат и объём, а мы сами доставляем заказ. ' +
+  'Пиши нам по ссылке в шапке профиля или в WhatsApp. ' +
+  'Подпишись, чтобы не пропустить новинки.';
+const KEYS = [['sist', 'лучшие'], ['mous', 'ароматы'], ['vsego', 'одном'], ['plag', 'доме'],
+  ['s2', 'и'], ['novyi', 'это'], ['ios', 'house', 'хаус'],
+  ['s3', 'парфюм'], ['zam', 'ароматы'], ['uved', 'авто'], ['pad', 'падает'], ['tel', 'телефон'],
+  ['s4', 'курсор'], ['vyb', 'выбирает'], ['naj', 'нажимает'], ['tekst', 'текст'], ['kadre', 'кадре'],
+  ['s5', 'ты'], ['pish', 'выбираешь'], ['vybst', 'объём', 'объем'], ['stil', 'мы'], ['claude', 'сами'],
+  ['anim', 'доставляем'], ['rolik', 'заказ'],
+  ['s6', 'пиши'], ['ssyl', 'ссылке'], ['teleg', 'whatsapp', 'ватсап', 'вотсап'],
+  ['s7', 'подпишись'], ['fin', 'новинки']];
+const CAP1 = ['sist', 's2'];
+const TEXT = { TAG: 'House of Brands', BRAND: 'House of Brands', CARDSUB: 'парфюм · дом · авто', LENS: 'Аромат',
+  NOTESAPP: 'Заметки', DONE: 'Готово', NOTE: 'Мой заказ',
+  ROW1: 'Парфюм 50 мл', ROW2: 'Аромат для дома', ROW3: 'Аромат для авто',
+  B1T: 'Новый заказ', B1S: 'Уд · 50 мл · Kaspi', B2T: 'Новый отзыв', B2S: '«Аромат держится весь день!»',
+  B3T: 'Партнёрство', B3S: '«Хочу открыть свою точку»', NOW: 'сейчас',
+  PICKH: 'Выбор аромата', PICKLEAD: 'нота',
+  BUBBLE: 'Аромат подобран за минуту', TIME: '12:41', CARDH: 'Ваш заказ',
+  R1: 'Аромат · Уд', R2: 'Объём · 50 мл', R3: 'Доставка', C1: 'Аромат', C2: 'Объём', C3: 'Заказать',
+  CTA1: 'Написать в WhatsApp', CTA1S: 'ссылка в шапке профиля', CTA2: 'Kaspi · Ozon · WB', CTA2S: 'мы на маркетплейсах',
+  SUB: 'Подписаться', CURSOR: 'Вы', WORDMARK: 'House of Brands', SLOGAN: 'Аромат — это выбор образа' };
+const PICK = ['Цитрус', 'Ваниль', 'Мускус', 'Амбра', 'Уд'], PICK_ON = 4, LOGO = 'assets/logos/hob-house.svg', TAIL = 2.8;
+
+(async () => {
+  try {
+    /* слова по времени, как build.py --demo */
+    const toks = []; let t = .35;
+    for (const w of DEMO.split(/\s+/)) { const d = .16 + .045 * w.length;
+      toks.push({ text: w, start: +t.toFixed(3), end: +(t + d).toFixed(3) });
+      t += d + ('.!?'.includes(w.at(-1)) ? .42 : ',:—'.includes(w.at(-1)) ? .2 : .07); }
+    const norm = s => s.toLowerCase().replace(/ё/g, 'е').replace(/[^\p{L}\p{N}_]/gu, '');
+    let pos = 0; const IDX = {};
+    for (const [key, ...pre] of KEYS) { let hit = -1;
+      for (let i = pos; i < toks.length; i++) { const n = norm(toks[i].text);
+        if (pre.some(p => n === norm(p) || (norm(p).length > 2 && n.startsWith(norm(p))))) { hit = i; break; } }
+      if (hit < 0) throw new Error('Слово не найдено: ' + pre + ' (после слова №' + pos + ')');
+      IDX[key] = hit; pos = hit + 1; }
+    const C = {}; for (const key in IDX) C[key] = toks[IDX[key]].start;
+    const VEND = toks.at(-1).end, END = +(Math.max(VEND, C.fin + .4) + TAIL).toFixed(2); C.END = END; C.VEND = VEND;
+
+    const logoSvg = await (await fetch(LOGO)).text();
+    const LD = logoSvg.match(/<path[^>]*\sd="([^"]+)"/)[1];
+    let html = await (await fetch('template.tpl')).text();
+    for (const [key, v] of Object.entries(TEXT)) html = html.split(`__${key}__`).join(v.replace(/'/g, "\\'"));
+    const rep = { __TITLE__: 'House of Brands', __AUDIO__: '', __VOICE__: '', __MUSIC__: '',
+      __PICK__: PICK.map(p => `<div class="it">${p}</div>`).join(''),
+      __CAP1__: toks.slice(0, IDX[CAP1[1]]).map(x => `<span data-t="${x.start.toFixed(3)}">${x.text}</span>`).join(' '),
+      __PICKON__: String(PICK_ON), __LOGO_D__: LD, __LOGO__: LOGO, __END__: String(END), __CUES__: JSON.stringify(C) };
+    for (const [key, v] of Object.entries(rep)) html = html.split(key).join(v);
+    const left = html.match(/__[A-Z0-9_]+__/g); if (left) throw new Error('Не заполнено в шаблоне: ' + left);
+
+    /* общие файлы системы — из репозитория; свои файлы стиля остаются локальными */
+    html = html.replace(/assets\/gsap\.min\.js/g, REPO + 'template/assets/gsap.min.js')
+      .replace(/assets\/system\//g, REPO + 'visual/')
+      .replace(/assets\/fonts\//g, REPO.replace('cdn.jsdelivr.net/gh/makanaliev/motion-styles@', 'raw.githubusercontent.com/makanaliev/motion-styles/') + 'template/assets/fonts/')
+      .replace(/assets\/logos\/(?!hob-)/g, REPO + 'template/assets/logos/');
+
+    const f = document.getElementById('f'); f.srcdoc = html;
+    await new Promise(r => f.onload = r);
+    await f.contentDocument.fonts.ready;
+    const tl = f.contentWindow.__timelines.main, seek = document.getElementById('seek'), tm = document.getElementById('tm');
+    const show = () => { seek.value = Math.round(tl.time() / END * 1000); tm.textContent = tl.time().toFixed(1) + ' / ' + END + ' c'; };
+    tl.eventCallback('onUpdate', show); show();
+    window.__tl = tl; window.__C = C; window.__END = END;
+    document.getElementById('play').onclick = () => { if (tl.time() >= END - .05) tl.time(0); tl.paused() ? tl.play() : tl.pause(); };
+    seek.oninput = () => { tl.pause(); tl.time(seek.value / 1000 * END); show(); };
+    if (!location.hash.includes('still')) tl.play();
+  } catch (e) { document.getElementById('err').textContent = 'Ошибка: ' + e.message; console.error(e); }
+})();
+</script></body></html>
