@@ -22,6 +22,8 @@
 | Kenney sound packs (Interface Sounds, UI Audio, Impact Sounds, Sci-fi Sounds, Digital Audio) | `system/template/assets/sfx_soft/` | CC0 1.0 (`licenses/KENNEY-CC0.txt`) |
 | Lucide icons | `system/styles/weave/assets/icons/`, `system/styles/ember-glass/assets/icons/`, `system/styles/ios-glass/assets/icons/` | ISC License (`LICENSE-lucide.txt` next to the icons), https://lucide.dev |
 | three.js (build + examples used by the chrome icon renderer) | `system/tools/icons/three/` | MIT |
+| three.js (build + examples), GSAP | `system/styles/lowpoly-3d/assets/vendor/three/`, `system/styles/lowpoly-3d/assets/gsap.min.js` | MIT (three.js, `LICENSE` next to it); GSAP standard no-charge license |
+| Montserrat font | `system/styles/lowpoly-3d/assets/fonts/Montserrat.ttf` | SIL Open Font License 1.1 (`licenses/FONTS-OFL.txt`) |
 | Mixkit music «House Vibez» (Lily J, https://assets.mixkit.co/music/745/745.mp3) and sound effects «Air zoom vacuum» (2608), «Fast transitions swoosh» (3115), «Fast small sweep transition» (166), «Fast whoosh transition» (1490), «Cinematic whoosh deep impact» (1143), «Camera shutter click» (1133) | `system/styles/live-code/assets/mx/`, `system/styles/ember-glass/assets/mx/`, `system/styles/ios-glass/assets/mx/` | Mixkit Stock Music Free License / Mixkit Sound Effects Free License (free for commercial use, no attribution required), https://mixkit.co/license/ |
 | Mixkit music «Tonight» (Michael Ramir C.), tempo-stretched to ~89.7 BPM | `system/styles/halo/assets/mx/` | Mixkit Stock Music Free License, https://mixkit.co/license/ |
 | Free stock clips (person, hand), background removed and recoloured as thermal | `system/styles/halo/assets/heat/` | free stock footage, see `system/styles/halo/assets/ИСТОЧНИКИ.md` |

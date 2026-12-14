@@ -29,6 +29,7 @@
 | <img src="system/styles/pixel-pal-night/cover.png" width="140"> | **Pixel Pal Night** | ночной 3D-брат Pixel Pal: воксельные мини-Клоды на светящемся неоновом кольце, у каждой роли свой цвет; шапка главы, субтитры со словом в рамке, бумажные карточки, шкала глав с флажками | «кто что делает», роли и процесс по главам |
 | <img src="system/styles/halo/cover.png" width="140"> | **Halo** | монтаж под бит ~90 BPM: строб первых слов, тепловая фигура с золотым нимбом, 3D-кольцо из фото, перебор кадров, полёт обложек, буквы названия на каждый удар, финал с овалом ручкой | анонсы и «смотри, что я сделал», где решают музыка, ритм и фото |
 | <img src="system/styles/score/cover.png" width="140"> | **Score** | кино-видоискатель на весь экран: код бежит в глубину, частицы, HUD; строка кода становится партитурой с нотами, ноты — кадрами, кадры — видео; плашки висят в воздухе с тенью, субтитры «расшифровываются» и разлетаются в 3D, слова-удары | «как это сделано кодом», анонсы стиля, инструмента или процесса |
+| <img src="system/styles/lowpoly-3d/cover.png" width="140"> | **Low-Poly 3D** | гранёный 3D-мультик кодом, без Blender: свои персонажи из простых фигур говорят озвучкой, рот открывается по голосу, субтитры по словам цветом героя, свет задаёт время суток, кадры меняются на репликах | скетчи, диалоги, истории с героями |
 
 Стиль — это не только цвет: где стоит текст, как идут подписи, как сменяются сцены, какие карточки. Цвет внутри стиля меняется просьбой: «сделай светлее», «акцент оранжевый». Новые стили выходят регулярно, следите за обновлениями.
 
@@ -64,7 +65,7 @@
 
 | Часть | Что внутри |
 |---|---|
-| **Стили** | Dark Glass, Soft Paper, Red Grid, Weave, Live Code, Ember Glass, iOS Glass, iOS Morph, Pixel Pal, Pixel Pal Night, Halo и Score: у каждого свои подписи, сетка кадра, карточки и переходы |
+| **Стили** | Dark Glass, Soft Paper, Red Grid, Weave, Live Code, Ember Glass, iOS Glass, iOS Morph, Pixel Pal, Pixel Pal Night, Halo, Score и Low-Poly 3D: у каждого свои подписи, сетка кадра, карточки и переходы |
 | **Библиотека графики** | около 30 плашек (стекло, карточки, таблетки, шаги, плитки), 22 приёма движения (вылет, проявление, печать, караоке, хлёст, камера, счётчик), цвета, шрифты, сетка кадра с безопасными зонами Instagram |
 | **Материалы** | шрифты, 3D-эмодзи, эмодзи Apple (скачиваются у вас одной командой), хром-иконки, логотипы, звуки (синтезированы, без чужих записей) |
 | **Скиллы** | `mo-setup` (настройка и установка), `mo-video` (ролик от темы до рендера), `mo-dark-glass` (сцены в стиле Dark Glass) |
@@ -93,7 +94,7 @@
 skills/        mo-setup · mo-video · mo-dark-glass
 hooks/         автопроверка после каждой правки
 system/
-  styles/      dark-glass/ · soft-paper/ · red-grid/ · weave/ · live-code/ · ember-glass/ · ios-glass/ · ios-morph/ · pixel-pal/ · pixel-pal-night/ · halo/ · score/ (STYLE.md, шаблон, обложка, превью) · СТИЛИ.md
+  styles/      dark-glass/ · soft-paper/ · red-grid/ · weave/ · live-code/ · ember-glass/ · ios-glass/ · ios-morph/ · pixel-pal/ · pixel-pal-night/ · halo/ · score/ · lowpoly-3d/ (STYLE.md, шаблон, обложка, превью) · СТИЛИ.md
   visual/      tokens.css · components.css · moves.js · paper.css/js · ВИЗУАЛ.md
   template/    шрифты, звуки, 3D-эмодзи, хром-иконки, логотипы
   tools/       new-reel.mjs · check-reel.mjs · apple-emoji.mjs · transcribe.py · voice-receiver.py · генераторы звуков
@@ -137,6 +138,7 @@ node <плагин>/system/tools/apple-emoji.mjs --find heart
 - **Pixel Pal Night**: the dark 3D sibling of Pixel Pal. Voxel mini-Claudes stand on a glowing neon ring and do the work themselves; every role has its own colour, a chapter header on top, word-boxed captions, paper cards and a chapter timeline with flags at the bottom. For "who does what" explainers and step-by-step processes.
 - **Halo**: cut to a ~90 BPM beat: a strobe of the first words, a thermal figure with a golden halo, a 3D ring of photos, rapid frame flips, flying covers, title letters on every beat and a hand-drawn oval in the finale. For launches and "look what I made" videos driven by music, rhythm and photos.
 - **Score**: a full-screen cinema viewfinder: code scrolling in depth, particles and a HUD; a line of code becomes a score of note-diamonds, notes become film frames, frames become a finished video. Plates float in the air with soft shadows, captions decode letter by letter and scatter in 3D, giant impact words. For "made with code" videos and launches of a style, tool or process.
+- **Low-Poly 3D**: a faceted 3D cartoon made in code, no Blender. Build your own characters from simple shapes (or start from the human, box mascot and screen-faced robot builders), their mouths move with the voice, they blink, react and show emotions; word-timed captions in each character's colour, lighting sets the time of day, shots cut on the lines. Rendered frame by frame at 60 fps. For sketches and dialogue stories.
 
 **It installs itself.** Say *"set up the system"* and Claude installs Node.js, Python, ffmpeg, HyperFrames and Whisper for you, after one OK.
 
