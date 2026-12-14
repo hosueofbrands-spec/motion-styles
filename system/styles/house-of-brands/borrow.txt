@@ -1,0 +1,3 @@
+# Файлы других стилей, которые new-reel.mjs кладёт в assets ролика (путь от system/styles/).
+# ios-glass/assets/mx -> assets/mx ролика: музыка house-vibez.mp3 без второй копии в репозитории.
+ios-glass/assets/mx

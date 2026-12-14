@@ -65,6 +65,15 @@ cpSync(join(SYS, 'template'), dst, { recursive: true });
 for (const f of ['template.tpl', 'build.py']) cpSync(join(STY, style, f), join(dst, f));
 // у стиля могут быть свои файлы (звуки): styles/<имя>/assets -> assets ролика
 if (existsSync(join(STY, style, 'assets'))) cpSync(join(STY, style, 'assets'), join(dst, 'assets'), { recursive: true });
+// стиль может взять файлы другого стиля без второй копии: styles/<имя>/borrow.txt, строки вида ios-glass/assets/mx -> assets/mx ролика
+const borrow = join(STY, style, 'borrow.txt');
+if (existsSync(borrow)) {
+  for (const p of readFileSync(borrow, 'utf8').split(/\r?\n/).map(s => s.trim()).filter(s => s && !s.startsWith('#'))) {
+    const rel = p.split('/assets/')[1];
+    if (rel && existsSync(join(STY, p))) cpSync(join(STY, p), join(dst, 'assets', rel), { recursive: true });
+    else console.warn('borrow.txt: нет такого пути, пропускаю:', p);
+  }
+}
 copyVisual();
 mkdirSync(join(dst, 'voice'), { recursive: true });
 mkdirSync(join(dst, 'renders'), { recursive: true });
