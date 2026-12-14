@@ -8,6 +8,10 @@
   button{background:#F59A2A;color:#1F1D0D;border:0;border-radius:8px;padding:6px 14px;font-weight:700;cursor:pointer}
   input[type=range]{flex:1;accent-color:#F59A2A}
   #err{color:#ff8a7a;white-space:pre-wrap;max-width:900px}
+  /* ?render&t=5.6 — один кадр 1080×1920 без панели (для cover.png и кадров preview.gif) */
+  body.render{padding:0;gap:0;background:#000}
+  body.render .bar,body.render #err{display:none}
+  body.render #box{border-radius:0;box-shadow:none}
 </style></head><body>
 <div class="bar"><button id="play">▶︎</button><input id="seek" type="range" min="0" max="1000" value="0"><span id="tm">0.0 c</span></div>
 <div id="box"><iframe id="f"></iframe></div>
@@ -16,7 +20,9 @@
 /* Превью без Python и ffmpeg: повторяет build.py --demo в браузере (без звука).
    Общие файлы системы (gsap, ios.js, ios.css, шрифты, логотипы) берутся из репозитория makanaliev/motion-styles через jsDelivr,
    свои файлы стиля (иконки, крыша-логотип) — из этой папки. Настройки ниже — копия блока НАСТРОЙКИ из build.py. */
-const k = Math.min((innerHeight - 70) / 1920, (innerWidth - 30) / 1080); document.documentElement.style.setProperty('--k', k);
+const Q = new URLSearchParams(location.search), RENDER = Q.has('render');
+if (RENDER) document.body.classList.add('render');
+const k = RENDER ? 1 : Math.min((innerHeight - 70) / 1920, (innerWidth - 30) / 1080); document.documentElement.style.setProperty('--k', k);
 const REPO = 'https://cdn.jsdelivr.net/gh/makanaliev/motion-styles@c8841c8a1b9293bedb53570560b11ed0c45f1697/system/';
 
 const DEMO = 'Мы собрали лучшие ароматы мира в одном доме. И это House of Brands. ' +
@@ -82,6 +88,7 @@ const PICK = ['Цитрус', 'Ваниль', 'Мускус', 'Амбра', 'У�
 
     const f = document.getElementById('f'); f.srcdoc = html;
     await new Promise(r => f.onload = r);
+    await Promise.all(['800 50px Montserrat', '500 30px Onest', '700 30px Onest', '500 30px JBMono'].map(s => f.contentDocument.fonts.load(s)));
     await f.contentDocument.fonts.ready;
     const tl = f.contentWindow.__timelines.main, seek = document.getElementById('seek'), tm = document.getElementById('tm');
     const show = () => { seek.value = Math.round(tl.time() / END * 1000); tm.textContent = tl.time().toFixed(1) + ' / ' + END + ' c'; };
@@ -89,7 +96,8 @@ const PICK = ['Цитрус', 'Ваниль', 'Мускус', 'Амбра', 'У�
     window.__tl = tl; window.__C = C; window.__END = END;
     document.getElementById('play').onclick = () => { if (tl.time() >= END - .05) tl.time(0); tl.paused() ? tl.play() : tl.pause(); };
     seek.oninput = () => { tl.pause(); tl.time(seek.value / 1000 * END); show(); };
-    if (!location.hash.includes('still')) tl.play();
+    if (RENDER) { tl.pause(); tl.time(+Q.get('t') || 0); document.title = 'READY'; }
+    else if (!location.hash.includes('still')) tl.play();
   } catch (e) { document.getElementById('err').textContent = 'Ошибка: ' + e.message; console.error(e); }
 })();
 </script></body></html>
